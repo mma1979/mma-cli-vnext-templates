@@ -7,13 +7,7 @@ public static class WebApplicationExtensions
         if (isNotProduction)
         {
             app.UseDeveloperExceptionPage();
-            app.UseSwagger();
-            app.UseScalar(c =>
-            {
-                c.UseSpecUrl("/swagger/v1/swagger.json");
-                c.RoutePrefix = string.Empty;
-                c.UseTheme(Theme.BluePlanet);
-            });
+            
         }
         return app;
     }

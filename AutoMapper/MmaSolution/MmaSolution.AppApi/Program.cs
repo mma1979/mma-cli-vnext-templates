@@ -1,4 +1,6 @@
-﻿var builder = WebApplication.CreateBuilder(args);
+﻿using Scalar.AspNetCore;
+
+var builder = WebApplication.CreateBuilder(args);
 
 builder.ConfigureAppConfiguration()
     .ConfigureSeriLog()
@@ -9,7 +11,6 @@ builder.ConfigureAppConfiguration()
     .ConfigureDataAccess()
     .ConfigureJwtAuthentication()
     .ConfigureRedisCache()
-    .ConfigureSwagger()
     .ConfigurePollyResilience()
     .ConfigureFluentEmail()
     .ConfigureHangfire()
@@ -36,8 +37,14 @@ app.UseDevelopment(!builder.Environment.IsProduction())
     .UseRemoveHeaders("Server", "X-Powered-By");
 
 app.UseMapRoutes();
-
-
+app.MapOpenApi();
+app.MapScalarApiReference(options =>
+{
+    options
+        .WithTitle("MmaSolution")
+        .WithTheme(ScalarTheme.Mars)
+        .WithDefaultHttpClient(ScalarTarget.CSharp, ScalarClient.HttpClient);
+});
 // Migarte database
 app.UseMiddleware<DatabasesMigrationsMidleware>();
 
